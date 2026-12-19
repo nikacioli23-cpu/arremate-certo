@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arremate Certo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#111111">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arremate">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#666,#a3a3a3);--line:light-dark(#111,#f2f2f2);--soft:light-dark(#f1f1f1,#1b1b1b);--red:#e4002b;--ok:#0a8a3e;--mid:#f2c200;--no:#e4002b;--okt:light-dark(#0a7a36,#3fd27f);--midt:light-dark(#8a6a00,#f2c200)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3.4vw,36px)}h3{font-size:19px}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 18px;border:2px solid var(--line);background:var(--bg);font-weight:600;border-radius:0}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.5;cursor:wait}
+input,select,textarea{min-height:44px;padding:8px 10px;border:2px solid var(--line);background:var(--bg);border-radius:0;width:100%}
+label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:6px solid var(--line)}
+.top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding-block:14px}
+.logo{font-stretch:125%;font-weight:800;font-size:24px;text-decoration:none;display:flex;gap:8px;align-items:center}
+.logo i{width:18px;height:18px;background:var(--red);display:inline-block}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{text-decoration:none;padding:10px 12px;font-weight:600;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px}
+nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}
+nav a.on svg{stroke:var(--red)}
+nav a.on{border-color:var(--red)}
+.note{font-size:13px;color:var(--mut)}
+section{padding-block:28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;padding-block:28px 20px}
+.hero p{font-size:17px;max-width:60ch;margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--line)}
+.kpis div{padding:10px 12px 0 0}
+.kpis b{display:block;font-stretch:112%;font-size:clamp(28px,4vw,44px);font-weight:800;line-height:1}
+.kpis span{font-size:14px;color:var(--mut)}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;padding:16px;background:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:18px}
+.card{border-top:3px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.card .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut)}
+.card h3 a{text-decoration:none}
+.card .big{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.card .big b{font-size:26px;font-stretch:112%;font-weight:800}
+.pill{font-size:13px;font-weight:600;padding:2px 8px;border:2px solid currentColor;white-space:nowrap}
+.pill.hot{color:var(--red)}.pill.ok{color:var(--ok)}.pill.warn{color:var(--warn)}
+.bar{height:8px;background:var(--soft);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar i.r{background:var(--red)}
+.star{border:0;background:none;padding:0 6px;min-height:44px;min-width:44px;font-size:22px;color:var(--mut)}
+.star.on{color:var(--red)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+fieldset{border:0;border-top:3px solid var(--line);padding:12px 0 4px;margin:0 0 14px}
+legend{font-weight:800;font-stretch:112%;padding-right:8px;font-size:18px}
+.verdict{padding:20px;color:#fff;background:var(--ink);margin-bottom:16px}
+:root .verdict{color:var(--bg)}
+.verdict.ok{background:var(--ok)}.verdict.no{background:var(--red);color:#fff}.verdict.mid{background:var(--warn)}
+.verdict .num{font-size:clamp(40px,7vw,68px);font-stretch:112%;font-weight:800;line-height:1}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--soft)}
+.steps li b{font-variant-numeric:tabular-nums}
+.steps li.t{border-top:3px solid var(--line);border-bottom:0;font-weight:800}
+.list li{margin-bottom:4px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:280px;padding:16px;background:var(--soft);max-height:60vh;overflow:auto}
+.msg{max-width:80ch;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--ink);color:var(--bg);padding:10px 14px}
+.msg.a{border-left:4px solid var(--red);padding-left:12px}
+.chatin{display:flex;gap:8px;margin-top:10px}
+.sug{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sug button{font-weight:400;border-width:1px;min-height:40px}
+.empty{padding:30px;background:var(--soft);text-align:center}
+.err{color:var(--red);font-weight:600}
+.risk{border-left:4px solid var(--red);padding:4px 0 4px 10px;margin:6px 0}
+footer{border-top:6px solid var(--line);padding-block:20px;margin-top:40px;font-size:14px;color:var(--mut)}
+.view{display:none}.view.on{display:block}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:72px;height:72px;object-fit:cover}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search{margin-top:20px;display:grid;gap:12px}
+.search>input{min-height:54px;font-size:18px;border-width:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border-width:2px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+details.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.how{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:6px solid var(--line)}
+.how li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--soft)}
+.how li>b{font-stretch:112%;font-size:44px;line-height:1;color:var(--red);width:36px;flex:none}
+.how strong{display:block;font-size:18px}.how span{color:var(--mut)}
+.vkpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.vkpi button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 16px;min-height:0;text-align:left;border:0;color:#fff}
+.vkpi button b{font-size:clamp(30px,4.5vw,46px);font-stretch:112%;line-height:1}
+.vkpi .ok{background:var(--ok)}.vkpi .mid{background:var(--mid);color:#111}.vkpi .no{background:var(--no)}
+.vkpi button[aria-pressed=true]{outline:4px solid var(--ink);outline-offset:3px}
+.card{border:0;padding:0;gap:8px}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;text-decoration:none;color:#fff;font-weight:600}
+.vbar strong{font-size:17px}
+.c-ok .vbar{background:var(--ok)}.c-mid .vbar{background:var(--mid);color:#111}.c-no .vbar{background:var(--no)}
+.gauge{height:10px;background:var(--soft);position:relative;margin-top:2px}
+.gauge i{position:absolute;inset:0 auto 0 0}
+.c-ok .gauge i{background:var(--ok)}.c-mid .gauge i{background:var(--mid)}.c-no .gauge i{background:var(--no)}
+.gauge u{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
+.fol{font-size:14px;font-weight:600}
+.c-ok .fol{color:var(--okt)}.c-mid .fol{color:var(--midt)}.c-no .fol{color:var(--no)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--line);font-weight:600;text-decoration:none;margin-top:4px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.verdict.ok{background:var(--ok);color:#fff}.verdict.mid{background:var(--mid);color:#111}.verdict.no{background:var(--no);color:#fff}
+.verdict p{margin:8px 0 0;font-size:18px;max-width:46ch}
+.verdict .lab{font-weight:800;font-size:20px;font-stretch:112%}
+.money{display:flex;height:44px;margin:18px 0 6px;font-size:13px;font-weight:600}
+.money span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.m1{background:var(--ink);color:var(--bg)}.m2{background:#8c8c8c;color:#fff}.m3{background:light-dark(#c9c9c9,#4a4a4a)}.m4{background:var(--ok);color:#fff}
+.mkey{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.mkey i{display:inline-block;width:12px;height:12px;margin-right:5px;vertical-align:-1px}
+.hint{font-size:13px;color:var(--mut);margin-top:3px}
+input[type=range]{padding:0;border:0;accent-color:var(--red)}
+.rng{display:flex;gap:12px;align-items:center}.rng output{font-weight:800;font-size:22px;min-width:3.5ch}
+.stp{display:flex;gap:10px;align-items:center;margin:22px 0 10px}.stp b{background:var(--red);color:#fff;width:32px;height:32px;display:grid;place-items:center;font-size:17px;flex:none}
+@media(max-width:700px){nav{position:fixed;bottom:0;left:0;right:0;z-index:9;background:var(--bg);border-top:3px solid var(--line);margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding-bottom:env(safe-area-inset-bottom)}nav a{flex-direction:column;gap:2px;font-size:12px;padding:8px 2px;text-align:center;border-bottom:0;border-top:3px solid transparent}nav a.on{border-color:var(--red)}body{padding-bottom:80px}.vkpi button{padding:10px}.vkpi button span{font-size:13px}}
+
+.ph{display:block;aspect-ratio:4/3;background:var(--soft);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.two .btn{font-size:14px;padding:0 6px;text-align:center}
+.c-na .vbar{background:var(--soft);color:var(--ink)}
+.vbar .aval{min-height:36px;padding:0 12px;background:var(--red);border-color:var(--red);color:#fff;font-size:14px}
+.vkpi{grid-template-columns:repeat(4,minmax(0,1fr))}.vkpi .na{background:var(--soft);color:var(--ink)}
+.verdict.na{background:var(--soft);color:var(--ink)}
+.lotinfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:20px}.lotinfo img{width:100%;display:block}
+a.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.leil{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:14px}
+.leil div{border-top:3px solid var(--line);padding-top:8px}.leil b{display:block;font-size:18px}
+.st{font-size:13px;font-weight:600}.st.on{color:var(--okt)}.st.off{color:var(--mut)}
+@media(max-width:700px){.vkpi{grid-template-columns:repeat(2,minmax(0,1fr))}.lotinfo{grid-template-columns:1fr}}
+.rep{width:100%;border-collapse:collapse;font-size:15px}.rep th,.rep td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--soft);vertical-align:top}.rep th{font-size:13px;color:var(--mut)}.rep tfoot td{border-top:3px solid var(--line)}
+.qbox{margin-top:8px;max-width:520px}
+.rsum{font-size:14px;background:var(--soft);padding:8px 10px}
+.prog{height:8px;background:var(--soft);margin-top:8px}.prog i{display:block;height:100%;background:var(--red);width:0}
+@media(max-width:860px){.hero,.cols{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters .q{grid-column:1/-1}}
+@media(max-width:480px){.f3{grid-template-columns:repeat(2,minmax(0,1fr))}nav{margin-left:0}}
+.gal{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:cover;scroll-snap-align:start;background:var(--soft)}
+#senhaDlg{border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:20px;max-width:360px;width:90vw}
+#senhaDlg::backdrop{background:rgba(0,0,0,.6)}
+#senhaDlg input{width:100%;margin:10px 0;padding:10px;font:inherit}
+body{padding-bottom:env(safe-area-inset-bottom)}
+#offline{display:none;position:fixed;top:0;left:0;right:0;z-index:50;background:#f2c200;color:#111;text-align:center;padding:6px;font-weight:600}
+body.off #offline{display:block}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <a class="logo" href="#radar"><i></i>Arremate Certo</a>
+  <nav id="nav">
+    <a href="#radar" data-v="radar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Buscar lotes</span></a>
+    <a href="#analisar" data-v="analisar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V5M18 16v-4"/></svg><span>Avaliar meu lote</span></a>
+    <a href="#consultor" data-v="consultor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Tirar dúvidas</span></a>
+    <a href="#acompanhados" data-v="acompanhados"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><span>Meus lotes <b id="favn"></b></span></a>
+  </nav>
+</div></header>
+
+<main>
+<!-- RADAR -->
+<div class="view" id="v-radar">
+  <div class="wrap hero">
+    <div>
+      <h1>Leilões de Curitiba e região, com o seu lance máximo.</h1>
+      <p>Lotes reais dos leiloeiros da região, com foto e link para o site. A IA avalia todos os lotes sozinha: busca a FIPE, olha as fotos, lista o que precisa consertar com o custo e diz até quanto vale a pena dar.</p>
+      <p class="note" id="upd"></p>
+      <form class="search" id="filters" onsubmit="return false">
+        <label for="f-q" class="sr">Buscar</label>
+        <input id="f-q" placeholder="Busque por modelo ou cidade, ex.: Onix, Curitiba" autocomplete="off">
+        <div class="chips" role="group" aria-label="Tipo de veículo" id="chips">
+          <button type="button" data-t="" aria-pressed="true">Todos</button><button type="button" data-t="Carro" aria-pressed="false">Carros</button><button type="button" data-t="Moto" aria-pressed="false">Motos</button><button type="button" data-t="Caminhão" aria-pressed="false">Caminhões</button><button type="button" data-t="Outros" aria-pressed="false">Outros</button>
+        </div>
+        <input type="hidden" id="f-tipo" value="">
+        <details class="more" id="more"><summary>Mais filtros</summary>
+          <div class="f3" style="margin-top:10px">
+            <div><label for="f-leil">Leiloeiro</label><select id="f-leil"><option value="">Todos</option></select></div>
+            <div><label for="f-ano">Ano a partir de</label><select id="f-ano"><option value="">Qualquer</option></select></div>
+            <div><label for="f-max">Lance até</label><select id="f-max"><option value="">Sem limite</option><option>20000</option><option>40000</option><option>60000</option><option>100000</option></select></div>
+          </div>
+        </details>
+      </form>
+    </div>
+    <ol class="how">
+      <li><b>1</b><div><strong>Encontre o lote</strong><span>Filtre pelo tipo de veículo, estado e quanto quer gastar.</span></div></li>
+      <li><b>2</b><div><strong>Veja o lance máximo</strong><span>Já descontamos conserto, taxas do leilão e o seu lucro.</span></div></li>
+      <li><b>3</b><div><strong>Dê o lance com segurança</strong><span>Verde vale disputar, amarelo está no limite, vermelho passou do ponto.</span></div></li>
+    </ol>
+  </div>
+  <div class="wrap">
+    <div class="kpis" id="kpis"></div>
+    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:24px;align-items:center">
+      <div><h2 id="count"></h2><div class="qbox"><span class="note" id="bulk-m"></span><div class="prog"><i id="qbar"></i></div></div></div>
+      <div style="display:flex;gap:8px;align-items:center"><label for="f-ord" style="margin:0">Mostrar primeiro</label><select id="f-ord" style="width:auto"><option value="margem">Maior folga primeiro</option><option value="lote">Número do lote</option><option value="lance">Menor lance</option></select></div>
+    </div>
+    <div class="grid" id="lots"></div>
+    <div style="text-align:center;margin-top:20px"><button type="button" id="more-b" hidden>Mostrar mais</button></div>
+    <section>
+      <h2>Leiloeiros de Curitiba e região</h2>
+      <div class="leil" id="leil"></div>
+      <p class="note">Os lotes são copiados dos sites dos leiloeiros e podem mudar. Confira sempre o lote e o edital no site antes de dar lance.</p>
+    </section>
+  </div>
+</div>
+
+<!-- LOTE / LAUDO -->
+<div class="view" id="v-lote"><div class="wrap" id="lote"></div></div>
+
+<!-- ANALISAR -->
+<div class="view" id="v-analisar"><div class="wrap">
+  <section>
+    <h1>Avaliar um lote</h1>
+    <p style="max-width:62ch">Descreva o veículo como está no edital e, se tiver, envie fotos do lote. A IA estima peças, mão de obra, riscos e valor de revenda, e monta o laudo com o lance máximo.</p>
+    <div class="cols">
+      <form id="anForm" onsubmit="return false">
+        <h3 class="stp" style="margin-top:0"><b>1</b> Qual é o veículo</h3>
+        <div class="f2">
+          <div><label for="a-modelo">Marca e modelo</label><input id="a-modelo" placeholder="Ex.: Jeep Compass Longitude"></div>
+          <div><label for="a-ano">Ano</label><input id="a-ano" inputmode="numeric" placeholder="2019"></div>
+          <div><label for="a-fipe">Valor FIPE (R$)</label><input id="a-fipe" inputmode="numeric" placeholder="95000"></div>
+          <div><label for="a-lance">Lance atual (R$)</label><input id="a-lance" inputmode="numeric" placeholder="42000"></div>
+          <div><label for="a-km">Quilometragem</label><input id="a-km" inputmode="numeric" placeholder="78000"></div>
+          <div><label for="a-cond">Condição</label><select id="a-cond"><option>Recuperado de financiamento</option><option>Sinistro sem monta</option><option>Pequena monta</option><option>Média monta</option></select></div>
+        </div>
+        <h3 class="stp"><b>2</b> O que diz o edital</h3><div><label for="a-desc">Copie a descrição do edital e conte os danos que você viu</label><textarea id="a-desc" rows="5" placeholder="Ex.: dianteira batida, airbag acionado, motor funcionando, sem chave reserva, débitos de IPVA 2026"></textarea></div>
+        <h3 class="stp"><b>3</b> Fotos (se tiver)</h3><div><label for="a-fotos">Fotos do lote ajudam a IA a ver os danos</label><input id="a-fotos" type="file" accept="image/*" multiple><div class="thumbs" id="thumbs"></div></div>
+        <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="pri" id="a-go">Gerar laudo com IA</button><button id="a-manual" type="button">Só abrir a calculadora</button></div>
+        <p id="a-msg" class="note"></p>
+      </form>
+      <div>
+        <h3>Como o teto é calculado</h3>
+        <ol class="steps" style="margin-top:10px">
+          <li><span>Venda: FIPE menos o desconto por ser de leilão</span><b>+</b></li>
+          <li><span>Peças, mão de obra e reserva para imprevistos</span><b>−</b></li>
+          <li><span>Comissão de 5%, ICMS, despesas administrativas, débitos, transferência, placa, vistoria e guincho</span><b>−</b></li>
+          <li><span>Lucro mínimo (padrão R$ 3.000)</span><b>−</b></li>
+          <li class="t"><span>Lance máximo</span><b>=</b></li>
+        </ol>
+        <p class="note">A taxa do leiloeiro é um percentual sobre o próprio lance, então o teto já desconta esse valor. É uma estimativa: leia sempre o edital.</p>
+      </div>
+    </div>
+  </section>
+</div></div>
+
+<!-- CONSULTOR -->
+<div class="view" id="v-consultor"><div class="wrap"><section>
+  <h1>Tire suas dúvidas</h1>
+  <p style="max-width:62ch">Tire dúvidas sobre avaliação, custos de conserto, documentação e estratégia de lance.</p>
+  <div class="sug" id="sug"></div>
+  <div class="chat" id="chat" aria-live="polite"></div>
+  <form class="chatin" id="chatForm" onsubmit="return false"><input id="c-in" placeholder="Pergunte algo sobre um lote ou um leilão" autocomplete="off"><button class="pri" id="c-go">Enviar</button></form>
+  <p class="note" id="c-msg"></p>
+</section></div></div>
+
+<!-- ACOMPANHADOS -->
+<div class="view" id="v-acompanhados"><div class="wrap"><section>
+  <h1>Meus lotes</h1>
+  <p>Lotes marcados com estrela e laudos que você salvou.</p>
+  <h2 style="margin-top:24px">Lotes</h2><div class="grid" id="favs"></div>
+  <h2 style="margin-top:32px">Laudos salvos</h2><div id="saved"></div>
+  <p class="note" id="sv-msg"></p>
+</section></div></div>
+</main>
+
+<footer><div class="wrap">Arremate Certo é uma ferramenta de apoio à decisão. Os valores são estimativas e não garantem lucro: confira o edital, as taxas e a documentação antes de dar lance.</div></footer>
+
+<div id="offline">Sem internet: mostrando os dados salvos no aparelho.</div>
+<dialog id="senhaDlg"><form method="dialog" id="senhaForm"><b>Senha do app</b><p class="note">Para usar a IA, digite a senha que você definiu na Vercel (APP_SENHA). Ela fica salva só neste aparelho.</p><input id="senhaIn" type="password" autocomplete="current-password" required><div style="display:flex;gap:8px"><button type="submit" value="ok">Entrar</button><button type="button" id="senhaX">Cancelar</button></div></form></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>'R$ '+Math.round(+n||0).toLocaleString('pt-BR');
+const num=v=>{const n=parseFloat(String(v).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3})/g,'').replace(',','.'));return isFinite(n)?n:0};
+
+/* ---------- dados reais (lots.json, coletado dos sites dos leiloeiros) ---------- */
+const CONDS=[['Recuperado de financiamento',.04],['Financiamento ou sinistro',.1],['Frota',.05],['Conforme edital',.08],['Apreendido',.1],['Sinistro',.12],['Pequena monta',.14],['Média monta',.28],['Grande monta',.6],['Sucata',.8]];
+const danoOf=c=>(CONDS.find(x=>x[0]===c)||[0,.08])[1];
+let LOTS=[],META=null,shown=24;
+/* ---------- estado ---------- */
+const S={laudos:{},favs:[],saved:[]};
+const draft={};
+const DESV={'Recuperado de financiamento':10,'Frota':10,'Conforme edital':15,'Apreendido':15,'Financiamento ou sinistro':20,'Sinistro':25,'Pequena monta':25,'Média monta':35,'Grande monta':60,'Sucata':70};
+const DEB={'Santander':300,'Banco PAN':500};
+function defaults(l){
+  const f=+l.fipe||0,d=l.dano??danoOf(l.cond),fora=!!l.transf&&!/paran/i.test(l.transf),sin=/sinistr|monta/i.test(l.cond||'');
+  return {fipe:f,desv:DESV[l.cond]??15,pecas:Math.round(f*d*.55/50)*50,mao:Math.round(f*d*.45/50)*50,impr:15,
+    taxa:5,icms:1,adm:l.adm||(l.tipo==='Moto'?800:1500),deb:DEB[l.comit]||0,ipva:0,doc:fora?1200:700,placa:fora?250:0,vist:sin?500:150,
+    frete:l.tipo==='Moto'?150:l.tipo==='Caminhão'||l.tipo==='Outros'?1500:300,lucro:3000};
+}
+function norm(v,l){
+  if(v&&'desv' in v)return v;
+  const d=defaults(l),o={...d,...(v||{})};
+  if(v&&'venda' in v){const f=+l.fipe||0;o.fipe=f;if(f&&+v.venda)o.desv=Math.max(0,Math.round((1-v.venda/f)*100));o.lucro=3000;if('reg' in v)o.doc=v.reg;delete o.venda;delete o.reg;}
+  return o;
+}
+const getV=l=>S.laudos[l.id]=norm(S.laudos[l.id],l);
+const isEval=l=>+(getV(l).fipe||l.fipe)>0;
+function calc(v){
+  const venda=+v.fipe*(1-(+v.desv)/100);
+  const conserto=(+v.pecas+ +v.mao)*(1+ +v.impr/100);
+  const fixas=+v.adm+ +v.deb+ +v.ipva+ +v.doc+ +v.placa+ +v.vist+ +v.frete;
+  const pct=(+v.taxa+ +v.icms)/100,lucro=+v.lucro;
+  const teto=Math.max(0,(venda-conserto-fixas-lucro)/(1+pct));
+  return {venda,conserto,fixas,lucro,pct,teto,taxaV:teto*v.taxa/100,icmsV:teto*v.icms/100,lucroEm:L=>venda-conserto-fixas-L*(1+pct)};
+}
+function verdict(teto,lance,ev=true){
+  if(!ev)return['na','Ainda não avaliado'];
+  if(!teto)return['no','Não compensa'];
+  if(lance<=teto*.85)return['ok','Boa margem'];
+  if(lance<=teto)return['mid','Margem apertada'];
+  return['no','Não compensa'];
+}
+const folga=(teto,lance)=>!lance?`Ainda sem lance`:lance<=teto?`Folga de ${brl(teto-lance)} até o seu limite`:`${brl(lance-teto)} acima do que vale a pena`;
+const VLAB={ok:'Boa margem',mid:'Margem apertada',no:'Não compensa',na:'Não avaliados'};
+let vf='';
+const ENDS=l=>Date.parse(l.data||'')||0;
+const left=t=>{const s=Math.max(0,t-Date.now())/1000;if(!s)return'Encerrado';const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?`${d}d ${h}h`:h?`${h}h ${m}min`:`${m}min`};
+
+/* ---------- persistência (neste aparelho) ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem('ac-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('ac-'+k,JSON.stringify(v))}catch(e){}}};
+let dbReady=true;const db=true;
+S.favs=LS.get('favs',[]);S.saved=LS.get('saved',[]);
+const AVAL_LOCAL=LS.get('aval',{});
+async function saveAval(l){AVAL_LOCAL[l.id]={v:{...S.laudos[l.id]},fipe:l.fipe||0,ai:l.ai||null,at:Date.now()};LS.set('aval',AVAL_LOCAL)}
+function saveEdits(){const o={};for(const l of LOTS){const v=S.laudos[l.id];if(v&&v._edit)o[l.id]=v}LS.set('edits',o)}
+async function toggleFav(id){
+  const on=S.favs.includes(id);
+  S.favs=on?S.favs.filter(x=>x!==id):[...S.favs,id];
+  renderFavCount();LS.set('favs',S.favs);
+}
+async function saveLaudo(rec){
+  const id='laudo-'+Date.now();
+  S.saved=[{...rec,_id:id,at:rec.at||Date.now()},...S.saved].slice(0,200);LS.set('saved',S.saved);
+  return 'Laudo salvo neste aparelho.';
+}
+function renderFavCount(){$('favn').textContent=S.favs.length?S.favs.length:''}
+
+/* ---------- radar ---------- */
+function fillFilters(){
+  [...new Set(LOTS.map(l=>l.leiloeiro))].sort().forEach(u=>$('f-leil').insertAdjacentHTML('beforeend',`<option>${esc(u)}</option>`));
+  document.querySelectorAll('#chips button').forEach(b=>{b.dataset.l??=b.textContent;const n=b.dataset.t?LOTS.filter(l=>l.tipo===b.dataset.t).length:LOTS.length;b.textContent=`${b.dataset.l} (${n})`});
+  for(let y=2026;y>=2010;y--)$('f-ano').insertAdjacentHTML('beforeend',`<option>${y}</option>`);
+  [...document.querySelectorAll('#f-max option')].forEach(o=>{if(o.value)o.textContent=brl(o.value)});
+  renderKpis();
+}
+function vOf(l){return verdict(calc(getV(l)).teto,l.lance,isEval(l))[0]}
+function renderKpis(){
+  const c={ok:0,mid:0,no:0,na:0};LOTS.forEach(l=>c[vOf(l)]++);
+  $('kpis').className='vkpi';
+  $('kpis').innerHTML=['ok','mid','no','na'].map(k=>`<button type="button" class="${k}" data-vf="${k}" aria-pressed="${vf===k}"><b>${c[k]}</b><span>${VLAB[k]}</span></button>`).join('');
+}
+function card(l){
+  const ev=isEval(l),t=calc(getV(l)).teto,[cls,txt]=verdict(t,l.lance,ev),fav=S.favs.includes(l.id);
+  const g=t?Math.min(100,l.lance/t*100/1.25):0;
+  return `<article class="card c-${cls}" id="c-${l.id}">
+   ${l.foto?`<a href="#lote-${l.id}" class="ph"><img src="${esc(l.foto)}" alt="${esc(l.modelo)}" loading="lazy"></a>`:''}
+   ${ev?`<a class="vbar" href="#lote-${l.id}"><strong>${txt}</strong><span>Dê até ${brl(t)}</span></a>`
+       :`<div class="vbar"><strong>${txt}</strong><button type="button" class="aval" data-aval="${l.id}">Avaliar com IA</button></div>`}
+   <div class="row"><span>Lote ${esc(l.lote)} · ${esc(l.leiloeiro)}</span><span>${l.data?'Leilão '+new Date(l.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</span></div>
+   <div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3><a href="#lote-${l.id}">${esc(l.modelo)} ${esc(l.anoTxt||l.ano)}</a></h3>
+   <button class="star ${fav?'on':''}" data-fav="${l.id}" aria-pressed="${fav}" aria-label="Acompanhar lote">${fav?'★':'☆'}</button></div>
+   <div class="row"><span>${esc(l.cond)}</span><span>${esc(l.comb||'')}</span></div>${l.info?`<div class="row" style="color:var(--no)">${esc(l.info.slice(0,70))}${l.info.length>70?'…':''}</div>`:''}
+   <div class="big"><span><span class="note">Lance atual</span><br><b>${l.lance?brl(l.lance):'Sem lance'}</b></span>${l.fipe?`<span class="pill">${l.lance?Math.round(l.lance/l.fipe*100)+'% da FIPE':'FIPE '+brl(l.fipe)}</span>`:''}</div>
+   ${ev?`<div class="gauge" title="Lance atual comparado ao seu limite"><i style="width:${g}%"></i><u style="left:80%"></u></div><div class="fol">${folga(t,l.lance)}</div>${l.ai?(()=>{const R=reparos(l.ai).sort((a,b)=>b.peca+b.mao-a.peca-a.mao),c=calc(getV(l)).conserto;return `<div class="rsum"><b>Conserto ${brl(c)}</b>${R.length?' · '+R.slice(0,3).map(r=>esc(r.item)).join(', ')+(R.length>3?` e mais ${R.length-3}`:''):''}</div>`})():''}`:`<div class="fol" id="am-${l.id}">Toque em Avaliar para a IA buscar a FIPE e estimar o conserto.</div>`}
+   <div class="two"><a class="btn" href="#lote-${l.id}">Ver laudo</a><a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Site do leiloeiro ↗</a></div>
+  </article>`;
+}
+function filtered(){
+  const q=$('f-q').value.trim().toLowerCase(),tp=$('f-tipo').value,lei=$('f-leil').value,ano=+$('f-ano').value||0,mx=+$('f-max').value||Infinity,o=$('f-ord').value;
+  const r=LOTS.filter(l=>(!vf||vOf(l)===vf)&&(!q||(l.modelo+' '+l.bruto+' '+l.lote).toLowerCase().includes(q))&&(!tp||l.tipo===tp)&&(!lei||l.leiloeiro===lei)&&l.ano>=ano&&l.lance<=mx);
+  const tt=l=>isEval(l)?calc(getV(l)).teto-l.lance:-1e12;
+  return r.sort(o==='lote'?(a,b)=>a.lote.localeCompare(b.lote,undefined,{numeric:true}):o==='lance'?(a,b)=>(b.lance>0)-(a.lance>0)||a.lance-b.lance:(a,b)=>tt(b)-tt(a)||a.lote.localeCompare(b.lote,undefined,{numeric:true}));
+}
+function renderLots(){
+  const r=filtered();$('count').textContent=`${r.length} lote${r.length===1?'':'s'}${vf?' com '+VLAB[vf].toLowerCase():''}`;renderKpis();
+  if(!LOTS.length){$('lots').innerHTML='<div class="empty">Carregando lotes…</div>';$('more-b').hidden=true;return}
+  $('lots').innerHTML=r.length?r.slice(0,shown).map(card).join(''):`<div class="empty">Nenhum lote com esses filtros. <button type="button" id="clr">Limpar filtros</button></div>`;
+  $('more-b').hidden=r.length<=shown;$('more-b').textContent=`Mostrar mais (${r.length-Math.min(shown,r.length)} restantes)`;
+}
+
+/* ---------- laudo ---------- */
+const F={
+ fipe:['Tabela FIPE (R$)','Preço médio do modelo no mercado.'],
+ desv:['Desconto por ser de leilão (%)','Quem compra sabe que veio de leilão e paga menos. Financiamento: uns 10%. Sinistro: 20 a 25%. Média monta: 30 a 40%.'],
+ pecas:['Peças (R$)','Tudo que precisa comprar para o conserto.'],
+ mao:['Mão de obra (R$)','Funilaria, pintura, mecânica e elétrica.'],
+ impr:['Reserva para imprevistos (%)','Um extra sobre o conserto, porque quase sempre aparece algo a mais.'],
+ taxa:['Comissão do leiloeiro (% do lance)','5%, conforme as condições de venda do edital.'],
+ icms:['ICMS (% do lance)','O edital cobra ICMS à parte. O valor exato vem na nota do leiloeiro: ajuste se souber.'],
+ adm:['Despesas administrativas (R$)','Valor informado pelo leiloeiro para este lote.'],
+ deb:['Débitos anteriores por sua conta (R$)','Santander: até R$ 300. Banco PAN: até R$ 500. Confira o comitente no edital.'],
+ ipva:['IPVA e licenciamento (R$)','Se precisar pagar o do ano seguinte para transferir.'],
+ doc:['Transferência e despachante (R$)','Mais caro quando o documento é de outro estado.'],
+ placa:['Placa Mercosul (R$)','Exigida ao trocar de estado e em transferências de SC pelo Banco PAN.'],
+ vist:['Vistoria e laudo (R$)','Sinistrado precisa de vistoria no Detran com decalque depois do conserto.'],
+ frete:['Guincho ou frete (R$)','Retire em até 3 dias úteis, senão o pátio cobra estadia.'],
+ lucro:['Lucro mínimo que você quer (R$)','O lance máximo garante pelo menos esse lucro.']};
+const KEYS=Object.keys(F);
+function renderLote(id){
+  const l=LOTS.find(x=>x.id===id)||draft[id];
+  if(!l){$('lote').innerHTML='<section><div class="empty">Lote não encontrado. <a href="#radar">Voltar ao radar</a></div></section>';return}
+  const v=getV(l);
+  const ai=l.ai;
+  $('lote').innerHTML=`<section>
+   <p><a href="#radar">← Voltar para os lotes</a></p>
+   <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+     <div><p class="note" style="margin:0">${l.leiloeiro?esc(l.leiloeiro)+' · Lote '+esc(l.lote)+' · ':''}${esc(l.cidade||'')}${l.uf?'/'+esc(l.uf):''}${l.data?' · Leilão em '+new Date(l.data).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):''}</p><h1>${esc(l.modelo)} ${esc(l.anoTxt||l.ano)}</h1>
+     <p style="margin:6px 0 0">${[l.cond,l.comb,l.cor,l.km?(+l.km).toLocaleString('pt-BR')+' km':'',l.fipe?'FIPE '+brl(l.fipe):'FIPE ainda não buscada'].filter(Boolean).map(esc).join(' · ')}</p></div>
+     ${LOTS.includes(l)?`<button class="star ${S.favs.includes(id)?'on':''}" data-fav="${id}" aria-label="Acompanhar lote" style="font-size:28px">${S.favs.includes(id)?'★':'☆'}</button>`:''}
+   </div>
+   ${l.url?`<div class="lotinfo">
+     ${(l.fotos&&l.fotos.length)?`<div class="gal" id="l-img">${l.fotos.map((u,i)=>`<img src="${esc(u)}" alt="Foto ${i+1} de ${l.fotos.length} do lote ${esc(l.modelo)}" loading="lazy">`).join('')}</div>`:l.foto?`<img id="l-img" src="${esc(l.foto)}" alt="Fotos do lote ${esc(l.modelo)}">`:''}
+     <div>
+       <ul class="steps">${[['Documento para rodar',l.doc],['IPVA 2026 quitado',l.ipva],['Transferido em',l.transf],['Despesas administrativas',l.adm?brl(l.adm):''],['Fotos no site',l.nf?l.nf+' fotos':'']].filter(x=>x[1]).map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')}</ul>
+       ${l.acess?.length?`<p class="note">Itens: ${l.acess.map(esc).join(', ')}</p>`:''}
+       ${l.info?`<p class="risk"><b>Atenção no edital:</b> ${esc(l.info)}</p>`:''}
+       ${l.obs?`<p class="note">${esc(l.obs)}</p>`:''}
+       <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn pri" style="padding:0 18px" href="${esc(l.url)}" target="_blank" rel="noopener">Ver lote e fotos no site do leiloeiro ↗</a>${l.video?`<a class="btn" style="padding:0 18px" href="${esc(l.video)}" target="_blank" rel="noopener">Vídeo do lote ↗</a>`:''}</div>
+     </div></div>`:''}
+   <div class="cols" style="margin-top:24px">
+     <div>
+       <div class="verdict" id="verd"></div>
+       <h3>Para onde vai o dinheiro da venda</h3>
+       <div class="money" id="money"></div>
+       <ol class="steps" id="steps"></ol>
+       ${ai?aiBlock(ai):''}
+       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+         <button class="pri" id="l-ai">${ai?'Refazer avaliação com IA':'Avaliar com IA (FIPE e conserto)'}</button>
+         <button id="l-save">Salvar laudo</button><button id="l-reset">Voltar aos padrões</button>
+       </div>
+       <p class="note" id="l-msg"></p>
+     </div>
+     <form id="lform" onsubmit="return false">
+       <h3 class="stp"><b>1</b> Lance e preço de venda</h3>
+       <div class="f2"><div><label for="x-lance">Lance atual (R$)</label><input id="x-lance" inputmode="numeric" value="${l.lance||''}"></div>${fld('fipe')}${fld('desv')}<div><label>Você vende por</label><div class="big"><b id="o-venda">–</b></div><div class="hint">FIPE menos o desconto por ser de leilão.</div></div></div>
+       <h3 class="stp"><b>2</b> Conserto</h3>
+       <div class="f2">${['pecas','mao','impr'].map(fld).join('')}</div>
+       <h3 class="stp"><b>3</b> Lucro mínimo</h3>
+       <div class="f2">${fld('lucro')}</div>
+       <h3 class="stp"><b>4</b> Taxas do leilão e documentação</h3>
+       <div class="f2">${['taxa','icms','adm','deb','ipva','doc','placa','vist','frete'].map(fld).join('')}</div>
+       <p class="note">Valores iniciais tirados das condições de venda do edital e de custos médios em Curitiba. Ajuste com os números que você tiver.</p>
+     </form>
+   </div></section>`;
+  function fld(k){const [t,h]=F[k];return `<div><label for="x-${k}">${t}</label><input id="x-${k}" data-k="${k}" inputmode="decimal" value="${v[k]||(k==='fipe'?'':v[k])}"${k==='fipe'?' placeholder="Ex.: 85000"':''}>${h?`<div class="hint">${h}</div>`:''}</div>`}
+  const upd=()=>{
+    KEYS.forEach(k=>v[k]=num($('x-'+k).value));
+    l.lance=num($('x-lance').value);
+    if(v.fipe&&v.fipe!==l.fipe){l.fipe=v.fipe;if(!v.pecas&&!v.mao){const d=defaults(l);for(const k of['pecas','mao']){v[k]=d[k];$('x-'+k).value=d[k]}}}
+    const c=calc(v),ev=+v.fipe>0,[cls,txt]=verdict(c.teto,l.lance,ev);
+    $('o-venda').textContent=ev?brl(c.venda):'–';
+    if(!ev){$('verd').className='verdict na';$('verd').innerHTML=`<div class="lab">Ainda não avaliado</div><p>Falta a FIPE. Toque em Avaliar com IA para buscar a FIPE e estimar o conserto, ou digite a FIPE ao lado.</p>`;$('money').innerHTML='';$('steps').innerHTML='';return}
+    $('verd').className='verdict '+cls;
+    const lm=brl(v.lucro);
+    const msg=!l.lance?`Ninguém deu lance ainda. Você pode ir até ${brl(c.teto)} e ainda lucrar pelo menos ${lm}.`
+      :cls==='ok'?`O lance está em ${brl(l.lance)}. Você pode subir mais ${brl(c.teto-l.lance)} e ainda lucrar pelo menos ${lm}.`
+      :cls==='mid'?`O lance está em ${brl(l.lance)}, perto do limite. Só sobram ${brl(c.teto-l.lance)} antes de o lucro cair abaixo de ${lm}.`
+      :`O lance está em ${brl(l.lance)}, ${brl(l.lance-c.teto)} acima do limite. Nesse valor o lucro fica abaixo de ${lm}.`;
+    $('verd').innerHTML=`<div class="lab">${txt}</div><div style="margin-top:10px">Lance máximo para lucrar pelo menos ${lm}</div><div class="num">${brl(c.teto)}</div><p>${msg}</p>`;
+    const V=Math.max(1,c.venda),seg=[['m1','Lance',c.teto],['m2','Conserto',c.conserto],['m3','Taxas',c.fixas+c.taxaV+c.icmsV],['m4','Lucro',c.lucro]];
+    $('money').innerHTML=seg.map(([k,n,x])=>`<span class="${k}" style="width:${Math.max(0,x/V*100)}%" title="${n}: ${brl(x)}">${x/V>.12?n:''}</span>`).join('');
+    const row=(a,b,cl='')=>`<li class="${cl}"><span>${a}</span><b>${b}</b></li>`,m=x=>'− '+brl(x);
+    const fx=[['Despesas administrativas',v.adm],['Débitos anteriores do comitente',v.deb],['IPVA e licenciamento',v.ipva],['Transferência e despachante',v.doc],['Placa Mercosul',v.placa],['Vistoria e laudo',v.vist],['Guincho ou frete',v.frete]].filter(x=>+x[1]);
+    const pago=c.teto*(1+c.pct)+ +v.adm,inv=c.teto*(1+c.pct)+c.fixas+c.conserto,la=l.lance?c.lucroEm(l.lance):0;
+    $('steps').innerHTML=
+      row(`Você vende por (FIPE ${brl(v.fipe)} menos ${v.desv}% por ser de leilão)`,brl(c.venda))+
+      row(`Conserto: peças, mão de obra e ${v.impr}% de reserva`,m(c.conserto))+
+      row(`Comissão do leiloeiro (${v.taxa}% do lance)`,m(c.taxaV))+
+      row(`ICMS (${v.icms}% do lance)`,m(c.icmsV))+
+      fx.map(([a,b])=>row(a,m(b))).join('')+
+      row('Lucro mínimo',m(c.lucro))+
+      row('Lance máximo',brl(c.teto),'t')+
+      row('Total pago ao leiloeiro nesse lance (lance, comissão, ICMS e despesas)',brl(pago))+
+      row('Dinheiro investido até o carro ficar pronto',brl(inv))+
+      (l.lance?`<li><span>Lucro se arrematar pelo lance atual</span><b style="color:${la>=v.lucro?'var(--okt)':la>0?'var(--midt)':'var(--no)'}">${brl(la)}</b></li>`:'');
+  };
+  let st;$('lform').addEventListener('input',()=>{upd();if(LOTS.includes(l)){getV(l)._edit=true;clearTimeout(st);st=setTimeout(saveEdits,800)}});upd();
+  $('l-reset').onclick=()=>{S.laudos[id]=defaults(l);renderLote(id)};
+  $('l-save').onclick=async()=>{const c=calc(v);$('l-msg').textContent=await saveLaudo({lot:id,modelo:l.modelo,ano:l.ano,teto:Math.round(c.teto),lance:l.lance,v:{...v},at:Date.now()});};
+  $('l-ai').onclick=()=>runAI(l,null,$('l-msg'),$('l-ai'),true);
+}
+function reparos(a){
+  if(a?.reparos?.length)return a.reparos.map(r=>({item:r.item,fazer:r.o_que_fazer||'',cat:r.categoria||'',peca:+r.custo_peca||0,mao:+r.custo_mao||0}));
+  return [...(a?.pecas||[]).map(p=>({item:p.nome,fazer:'Peça',cat:'',peca:+p.preco||0,mao:0})),...(a?.mao_de_obra||[]).map(p=>({item:p.servico,fazer:'Serviço',cat:'',peca:0,mao:+p.valor||0}))];
+}
+function aiBlock(a){
+  const R=reparos(a),tp=R.reduce((t,r)=>t+r.peca,0),tm=R.reduce((t,r)=>t+r.mao,0);
+  return `<div style="margin-top:22px"><h2>O que precisa ser feito</h2>
+   <p>${esc(a.resumo)}</p>
+   ${R.length?`<div class="scroll"><table class="rep stack"><thead><tr><th>Item</th><th>O que fazer</th><th>Peça</th><th>Mão de obra</th><th>Total</th></tr></thead><tbody>
+   ${R.map(r=>`<tr><td><b>${esc(r.item)}</b>${r.cat?`<br><span class="note">${esc(r.cat)}</span>`:''}</td><td>${esc(r.fazer)}</td><td>${brl(r.peca)}</td><td>${brl(r.mao)}</td><td><b>${brl(r.peca+r.mao)}</b></td></tr>`).join('')}
+   </tbody><tfoot><tr><td colspan="2"><b>Total do conserto</b></td><td>${brl(tp)}</td><td>${brl(tm)}</td><td><b>${brl(tp+tm)}</b></td></tr></tfoot></table></div>`:'<p>A IA não encontrou reparos visíveis nas fotos.</p>'}
+   ${a.conferir?.length?`<h3 style="margin-top:16px">Confira pessoalmente na visitação</h3><ul class="list">${a.conferir.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}
+   ${a.riscos?.length?`<h3 style="margin-top:16px">Sinais de risco</h3>${a.riscos.map(r=>`<div class="risk">${esc(r)}</div>`).join('')}`:''}
+   <p class="note">FIPE usada: ${esc(a.fipe_versao||'não informada')}${a.fipe?' · '+brl(a.fipe):''}. Confiança: ${esc(a.confianca||'não informada')}. Estimativa feita por IA a partir das fotos: o conserto real pode variar, confira na visitação.</p></div>`;
+}
+
+/* ---------- IA ---------- */
+/* ---------- servidor (IA) ---------- */
+const senhaDlg=$('senhaDlg');
+function pedirSenha(){return new Promise(res=>{$('senhaIn').value='';senhaDlg.showModal();
+  $('senhaX').onclick=()=>{senhaDlg.close();res(null)};
+  $('senhaForm').onsubmit=e=>{e.preventDefault();const v=$('senhaIn').value.trim();senhaDlg.close();if(v){try{localStorage.setItem('ac-senha',v)}catch(x){}}res(v||null)}})}
+async function api(path,body){
+  if(!navigator.onLine)throw Object.assign(new Error('Sem internet agora.'),{code:'offline'});
+  for(let t=0;t<2;t++){
+    let senha='';try{senha=localStorage.getItem('ac-senha')||''}catch(e){}
+    if(!senha){senha=await pedirSenha();if(!senha)throw Object.assign(new Error('Senha não informada.'),{code:'not_granted'})}
+    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Senha':senha},body:JSON.stringify(body)});
+    let d={};try{d=await r.json()}catch(e){}
+    if(r.status===401){try{localStorage.removeItem('ac-senha')}catch(e){};continue}
+    if(r.status===429)throw Object.assign(new Error('rate'),{code:'rate_limited'});
+    if(!r.ok)throw new Error(d.erro||('erro '+r.status));
+    return d;
+  }
+  throw Object.assign(new Error('Senha incorreta.'),{code:'not_granted'});
+}
+const b64=blob=>new Promise((res,rej)=>{const f=new FileReader();f.onload=()=>res(String(f.result).split(',')[1]);f.onerror=rej;f.readAsDataURL(blob)});
+async function gradeDe(files){/* junta até 6 fotos escolhidas numa grade 3x2, como no servidor */
+  const W=320,H=240,ims=[];for(const f of files.slice(0,6)){try{ims.push(await createImageBitmap(f))}catch(e){}}
+  if(!ims.length)return null;const rows=Math.ceil(ims.length/3),c=document.createElement('canvas');c.width=3*W;c.height=rows*H;
+  const g=c.getContext('2d');g.fillStyle='#141414';g.fillRect(0,0,c.width,c.height);
+  ims.forEach((im,i)=>{const k=Math.min(W/im.width,H/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(i%3)*W+(W-w)/2,Math.floor(i/3)*H+(H-h)/2,w,h)});
+  return new Promise(r=>c.toBlob(b=>r(b),'image/jpeg',.75));
+}
+function applyAI(l,a,force){
+  l.ai=a;if(!l.fipe&&a.fipe)l.fipe=Math.round(a.fipe);
+  const cur=S.laudos[l.id];if(cur&&cur._edit&&!force)return;
+  const v=getV(l);if(l.fipe)v.fipe=force?l.fipe:(v.fipe||l.fipe);
+  if(a.desvalorizacao_leilao_pct!=null)v.desv=Math.round(a.desvalorizacao_leilao_pct);
+  const R=reparos(a);v.pecas=Math.round(R.reduce((t,r)=>t+r.peca,0));v.mao=Math.round(R.reduce((t,r)=>t+r.mao,0));
+  if(a.imprevistos_pct)v.impr=Math.round(a.imprevistos_pct);
+  if(a.ipva_debitos!=null)v.ipva=Math.round(a.ipva_debitos);
+}
+async function runAI(l,images,msgEl,btn,nav){
+  btn.disabled=true;const old=btn.textContent;btn.textContent='Avaliando…';msgEl.textContent='Buscando a FIPE e estimando o conserto, leva cerca de 30 a 90 segundos…';
+  try{
+    let imagem=null;if(images&&images.length){const g=await gradeDe(images);if(g)imagem=await b64(g)}
+    const a=await api('/api/avaliar',{lot:l,imagem});
+    applyAI(l,a,true);
+    if(LOTS.includes(l))saveAval(l);
+    if(nav){location.hash='#lote-'+l.id;renderLote(l.id);$('l-msg').textContent='Avaliação da IA pronta. Ajuste qualquer valor ao lado.';}
+    else{const c=$('c-'+l.id);if(c)c.outerHTML=card(l);renderKpis();if(cur==='lote')renderLote(l.id)}
+    return 'ok';
+  }catch(e){
+    msgEl.textContent='';const sp=document.createElement('span');sp.className='err';
+    sp.textContent=e?.code==='not_granted'?'A IA precisa da senha do app.':e?.code==='offline'?'Sem internet agora. Tente quando estiver conectado.':e?.code==='rate_limited'?'Muitas avaliações seguidas. Tente de novo em alguns minutos.':'Não consegui avaliar: '+(e?.message||e);
+    msgEl.appendChild(sp);
+    return e?.code||'error';
+  }finally{if(btn.isConnected){btn.disabled=false;btn.textContent=old}}
+}
+
+/* ---------- analisar ---------- */
+let files=[];
+$('a-fotos').onchange=e=>{files=[...e.target.files].slice(0,6);$('thumbs').innerHTML='';files.forEach(f=>{const i=document.createElement('img');i.src=URL.createObjectURL(f);i.alt='';$('thumbs').appendChild(i)})};
+function draftLot(){
+  const m=$('a-modelo').value.trim();if(!m){$('a-msg').textContent='Informe pelo menos marca e modelo.';return null}
+  const id='d'+Date.now();
+  const l={id,tipo:'Carro',modelo:m,bruto:m,ano:$('a-ano').value.trim(),fipe:num($('a-fipe').value),lance:num($('a-lance').value),km:num($('a-km').value),cond:$('a-cond').value,desc:$('a-desc').value.trim(),dano:(CONDS.find(c=>c[0]===$('a-cond').value)||CONDS[0])[1]};
+  draft[id]=l;return l;
+}
+$('a-manual').onclick=()=>{const l=draftLot();if(l)location.hash='#lote-'+l.id};
+$('a-go').onclick=async()=>{const l=draftLot();if(!l)return;
+  runAI(l,files,$('a-msg'),$('a-go'),true);};
+
+/* ---------- consultor ---------- */
+const SUG=['Quanto custa em média trocar airbags acionados de um hatch?','O que olhar no edital antes de dar lance?','Média monta: dá para regularizar e revender?','Como calcular o frete de um lote de outro estado?'];
+$('sug').innerHTML=SUG.map((q,i)=>`<button type="button" data-sug="${i}">${q}</button>`).join('');
+const conv=[];
+function drawChat(){
+  $('chat').innerHTML=conv.length?'':'<p class="note">Escolha uma sugestão acima ou escreva sua pergunta.</p>';
+  conv.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'u':'a');d.textContent=m.content;$('chat').appendChild(d)});
+  $('chat').scrollTop=1e9;
+}
+async function ask(q){
+  q=q.trim();if(!q)return;
+  conv.push({role:'user',content:q});const a={role:'assistant',content:'Pensando…'};conv.push(a);drawChat();$('c-in').value='';$('c-go').disabled=true;
+  try{const r=await api('/api/consultor',{msgs:conv.slice(0,-1)});a.content=r.text;LS.set('conv',conv.slice(-30))}
+  catch(e){a.content=e?.code==='rate_limited'?'Muitas perguntas seguidas. Tente de novo em alguns minutos.':e?.code==='offline'?'Sem internet agora.':e?.code==='not_granted'?'O consultor precisa da senha do app.':'Não consegui responder agora.';}
+  finally{$('c-go').disabled=false;drawChat()}
+}
+$('chatForm').onsubmit=e=>{e.preventDefault();ask($('c-in').value)};
+$('sug').onclick=e=>{const b=e.target.closest('[data-sug]');if(b)ask(SUG[b.dataset.sug])};
+
+/* ---------- acompanhados ---------- */
+function renderAcomp(){
+  const f=LOTS.filter(l=>S.favs.includes(l.id));
+  $('favs').innerHTML=f.length?f.map(card).join(''):'<div class="empty">Marque lotes com ☆ no radar para acompanhá-los aqui.</div>';
+  $('saved').innerHTML=S.saved.length?`<ul class="steps">${S.saved.map(s=>`<li><span>${LOTS.some(l=>l.id===s.lot)?`<a href="#lote-${esc(s.lot)}">${esc(s.modelo)} ${esc(s.ano)}</a>`:esc(s.modelo)+' '+esc(s.ano)} · ${new Date(s.at).toLocaleDateString('pt-BR')}</span><b>teto ${brl(s.teto)}</b></li>`).join('')}</ul>`:'<div class="empty">Nenhum laudo salvo ainda.</div>';
+  $('sv-msg').textContent='Favoritos e laudos ficam salvos neste aparelho.';
+}
+
+/* ---------- rotas ---------- */
+let cur='radar';
+function route(){
+  const h=location.hash.slice(1)||'radar';
+  const v=h.startsWith('lote-')?'lote':['radar','analisar','consultor','acompanhados'].includes(h)?h:'radar';cur=v;
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  if(v==='radar')renderLots();if(v==='lote')renderLote(h.slice(5));if(v==='acompanhados')renderAcomp();if(v==='consultor')drawChat();
+  window.scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;toggleFav(b.dataset.fav);const on=S.favs.includes(b.dataset.fav);document.querySelectorAll(`[data-fav="${b.dataset.fav}"]`).forEach(x=>{x.classList.toggle('on',on);x.textContent=on?'★':'☆';x.setAttribute('aria-pressed',on)});if(cur==='acompanhados')renderAcomp()});
+$('filters').addEventListener('input',renderLots);
+const syncChips=()=>document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===$('f-tipo').value));
+$('chips').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('f-tipo').value=b.dataset.t;syncChips();renderLots()};
+$('more-b').onclick=()=>{shown+=24;renderLots()};
+/* avaliação automática: feita no servidor 3 vezes por dia */
+function drawQ(){
+  if(!LOTS.length)return;
+  const tot=LOTS.length,ev=LOTS.filter(isEval).length;
+  $('qbar').style.width=(ev/tot*100)+'%';
+  $('bulk-m').textContent=ev>=tot?'Todos os lotes já foram avaliados pela IA.':`${ev} de ${tot} lotes avaliados pela IA. Os novos são avaliados sozinhos às 6h, 12h e 18h.`;
+}
+$('filters').addEventListener('input',()=>shown=24,true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-aval]');if(!b)return;const l=LOTS.find(x=>x.id===b.dataset.aval);if(l)runAI(l,null,$('am-'+l.id)||$('c-msg'),b,false)});
+const LEIL=[['Claudio Kuss Leilões','CIC, Curitiba','https://www.claudiokussleiloes.com.br/proximos-leiloes',true],['Copart','Pátio Curitiba','https://www.copart.com.br/locations/pr-53',false],['Sodré Santoro','Leilões online','https://www.sodresantoro.com.br/',false]];
+function renderLeil(){$('leil').innerHTML=LEIL.map(([n,w,u,on])=>{const c=LOTS.filter(l=>l.leiloeiro===n).length;return `<div><b>${esc(n)}</b><span class="note">${esc(w)}</span><p class="st ${on&&c?'on':'off'}">${on&&c?c+' lotes no app':'Ainda não conectado: o site bloqueia leitura automática'}</p><a href="${esc(u)}" target="_blank" rel="noopener">Abrir o site ↗</a></div>`}).join('')}
+async function loadLots(){
+  try{const [r,ra]=await Promise.all([fetch('data/lots.json'),fetch('data/avaliacoes.json').catch(()=>null)]);
+    const d=await r.json();const av=ra&&ra.ok?await ra.json():{};META=d.meta;LOTS=d.lots;
+    const ed=LS.get('edits',{});
+    LOTS.forEach(l=>{if(ed[l.id])S.laudos[l.id]=ed[l.id];const loc=AVAL_LOCAL[l.id],srv=av[l.id];
+      const a=loc&&loc.ai&&(!srv||loc.at/1000>(srv._em||0))?loc.ai:srv;if(a)applyAI(l,a,false)});
+    $('upd').textContent='Lotes atualizados em '+(META?.atualizado||'');
+  }catch(e){$('lots').innerHTML='<div class="empty err">Não consegui carregar os lotes. Verifique a internet e recarregue.</div>';return}
+  fillFilters();renderLeil();route();drawQ();
+}
+$('kpis').onclick=e=>{const b=e.target.closest('[data-vf]');if(!b)return;vf=vf===b.dataset.vf?'':b.dataset.vf;renderLots()};
+$('lots').onclick=e=>{if(e.target.id==='clr'){$('filters').reset();$('f-tipo').value='';vf='';syncChips();renderLots()}};$('f-ord').addEventListener('input',renderLots);
+addEventListener('hashchange',route);
+setInterval(()=>{if(cur==='radar')renderLots()},60000);
+
+/* início */
+conv.push(...LS.get('conv',[]).filter(m=>m.content!=='Pensando…'));
+syncChips();route();loadLots();
+const net=()=>document.body.classList.toggle('off',!navigator.onLine);addEventListener('online',net);addEventListener('offline',net);net();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+}
+</script>
+</body>
+</html>

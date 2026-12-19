@@ -1,0 +1,45 @@
+name: Coleta e avaliação dos lotes
+
+on:
+  schedule:
+    - cron: "0 9,15,21 * * *"   # 6h, 12h e 18h em Curitiba
+  workflow_dispatch:
+    inputs:
+      max_lotes:
+        description: "Quantos lotes novos avaliar nesta execução"
+        default: "120"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coleta
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      TEM_CHAVE: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Coletar lotes
+        run: python coleta/kuss.py
+      - name: Avaliar lotes novos com a IA
+        if: env.TEM_CHAVE == 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAX_LOTES: ${{ inputs.max_lotes || '120' }}
+        run: python coleta/avaliar.py
+      - name: Salvar dados
+        run: |
+          git config user.name "arremate-bot"
+          git config user.email "arremate-bot@users.noreply.github.com"
+          git add public/data
+          git diff --cached --quiet || git commit -m "Atualiza lotes e avaliações"
+          git push
