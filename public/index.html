@@ -515,14 +515,17 @@ const senhaDlg=$('senhaDlg');
 function pedirSenha(){return new Promise(res=>{$('senhaIn').value='';senhaDlg.showModal();
   $('senhaX').onclick=()=>{senhaDlg.close();res(null)};
   $('senhaForm').onsubmit=e=>{e.preventDefault();const v=$('senhaIn').value.trim();senhaDlg.close();if(v){try{localStorage.setItem('ac-senha',v)}catch(x){}}res(v||null)}})}
+const CLAUDE_APP='https://claude.ai/artifact/1xqisCf951XeVvWHzEubaj';
+let semIA=false;
 async function api(path,body){
   if(!navigator.onLine)throw Object.assign(new Error('Sem internet agora.'),{code:'offline'});
-  for(let t=0;t<2;t++){
+  if(semIA)throw Object.assign(new Error('sem IA'),{code:'sem_ia'});
+  for(let t=0;t<3;t++){
     let senha='';try{senha=localStorage.getItem('ac-senha')||''}catch(e){}
-    if(!senha){senha=await pedirSenha();if(!senha)throw Object.assign(new Error('Senha não informada.'),{code:'not_granted'})}
-    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Senha':senha},body:JSON.stringify(body)});
+    let r;try{r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','X-Senha':senha},body:JSON.stringify(body)})}catch(e){throw Object.assign(new Error('Sem conexão com o servidor.'),{code:'offline'})}
     let d={};try{d=await r.json()}catch(e){}
-    if(r.status===401){try{localStorage.removeItem('ac-senha')}catch(e){};continue}
+    if(r.status===503||r.status===404||r.status===405){semIA=true;throw Object.assign(new Error('sem IA'),{code:'sem_ia'})}
+    if(r.status===401){try{localStorage.removeItem('ac-senha')}catch(e){};if(!await pedirSenha())throw Object.assign(new Error('Senha não informada.'),{code:'not_granted'});continue}
     if(r.status===429)throw Object.assign(new Error('rate'),{code:'rate_limited'});
     if(!r.ok)throw new Error(d.erro||('erro '+r.status));
     return d;
@@ -559,6 +562,7 @@ async function runAI(l,images,msgEl,btn,nav){
   }catch(e){
     msgEl.textContent='';const sp=document.createElement('span');sp.className='err';
     sp.textContent=e?.code==='not_granted'?'A IA precisa da senha do app.':e?.code==='offline'?'Sem internet agora. Tente quando estiver conectado.':e?.code==='rate_limited'?'Muitas avaliações seguidas. Tente de novo em alguns minutos.':'Não consegui avaliar: '+(e?.message||e);
+    if(e?.code==='sem_ia'){sp.className='';sp.innerHTML='A IA usa o seu login do Claude. <a href="'+CLAUDE_APP+'" target="_blank" rel="noopener">Abrir a avaliação no Claude ↗</a>';}
     msgEl.appendChild(sp);
     return e?.code||'error';
   }finally{if(btn.isConnected){btn.disabled=false;btn.textContent=old}}
@@ -590,7 +594,7 @@ async function ask(q){
   q=q.trim();if(!q)return;
   conv.push({role:'user',content:q});const a={role:'assistant',content:'Pensando…'};conv.push(a);drawChat();$('c-in').value='';$('c-go').disabled=true;
   try{const r=await api('/api/consultor',{msgs:conv.slice(0,-1)});a.content=r.text;LS.set('conv',conv.slice(-30))}
-  catch(e){a.content=e?.code==='rate_limited'?'Muitas perguntas seguidas. Tente de novo em alguns minutos.':e?.code==='offline'?'Sem internet agora.':e?.code==='not_granted'?'O consultor precisa da senha do app.':'Não consegui responder agora.';}
+  catch(e){a.content=e?.code==='rate_limited'?'Muitas perguntas seguidas. Tente de novo em alguns minutos.':e?.code==='offline'?'Sem internet agora.':e?.code==='sem_ia'?'O consultor usa o seu login do Claude. Abra o Arremate Certo no app do Claude: '+CLAUDE_APP:e?.code==='not_granted'?'O consultor precisa da senha do app.':'Não consegui responder agora.';}
   finally{$('c-go').disabled=false;drawChat()}
 }
 $('chatForm').onsubmit=e=>{e.preventDefault();ask($('c-in').value)};
@@ -624,7 +628,7 @@ function drawQ(){
   if(!LOTS.length)return;
   const tot=LOTS.length,ev=LOTS.filter(isEval).length;
   $('qbar').style.width=(ev/tot*100)+'%';
-  $('bulk-m').textContent=ev>=tot?'Todos os lotes já foram avaliados pela IA.':`${ev} de ${tot} lotes avaliados pela IA. Os novos são avaliados sozinhos às 6h, 12h e 18h.`;
+  $('bulk-m').textContent=ev>=tot?'Todos os lotes já foram avaliados pela IA.':ev?`${ev} de ${tot} lotes avaliados pela IA.`:'Lotes atualizados sozinhos às 6h, 12h e 18h. A avaliação pela IA é feita no app do Claude, com o seu login.';
 }
 $('filters').addEventListener('input',()=>shown=24,true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aval]');if(!b)return;const l=LOTS.find(x=>x.id===b.dataset.aval);if(l)runAI(l,null,$('am-'+l.id)||$('c-msg'),b,false)});
